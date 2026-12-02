@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Resume Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>Smart Resume Analyzer</h1>
+        <p>Analyze your resume and discover your skills</p>
+    </header>
+
+    <main class="container">
+
+        <section class="upload-card">
+            <h2>Upload Your Resume</h2>
+            <p>Select your resume in PDF format (Maximum 5 MB).</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="message {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST" enctype="multipart/form-data">
+                <input
+                    type="file"
+                    name="resume"
+                    accept=".pdf,application/pdf"
+                    required
+                >
+                <button type="submit">Analyze Resume</button>
+            </form>
+        </section>
+
+        {% if results %}
+        <section class="results-card">
+            <h2>Resume Analysis Results</h2>
+
+            <div class="score">
+                <span>{{ results.score }}%</span>
+                <p>Skill Match Score</p>
+            </div>
+
+            <h3>Skills Found</h3>
+            {% if results.found_skills %}
+                <div class="skills">
+                    {% for skill in results.found_skills %}
+                        <span class="skill found">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>No matching skills found.</p>
+            {% endif %}
+
+            <h3>Skills to Consider Adding</h3>
+            <div class="skills">
+                {% for skill in results.missing_skills %}
+                    <span class="skill missing">{{ skill }}</span>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+    </main>
+
+    <footer>
+        <p>Smart Resume Analyzer | Python Flask Project</p>
+    </footer>
+
+</body>
+</html>

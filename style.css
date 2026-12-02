@@ -1,0 +1,159 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f5fa;
+    color: #263445;
+    min-height: 100vh;
+}
+
+header {
+    background: linear-gradient(135deg, #173f68, #2878a8);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 16px;
+}
+
+.container {
+    width: 90%;
+    max-width: 850px;
+    margin: 40px auto;
+}
+
+.upload-card,
+.results-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    margin-bottom: 25px;
+}
+
+h2 {
+    margin-bottom: 15px;
+    color: #173f68;
+}
+
+.upload-card p {
+    margin-bottom: 20px;
+    color: #68788a;
+}
+
+input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd5df;
+    border-radius: 7px;
+    margin-bottom: 20px;
+}
+
+button {
+    background: #1769aa;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #104d80;
+}
+
+.message {
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+.error {
+    background: #ffe5e5;
+    color: #b42318;
+}
+
+.score {
+    text-align: center;
+    background: #edf5ff;
+    padding: 25px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.score span {
+    font-size: 42px;
+    font-weight: bold;
+    color: #1769aa;
+}
+
+.score p {
+    margin-top: 8px;
+}
+
+.results-card h3 {
+    margin: 22px 0 12px;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill {
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.found {
+    background: #d9f5e3;
+    color: #176b39;
+}
+
+.missing {
+    background: #fff0d5;
+    color: #875400;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #68788a;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    .container {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .upload-card,
+    .results-card {
+        padding: 20px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
